@@ -1,0 +1,91 @@
+{
+  "target": "http://127.0.0.1:33226",
+  "fingerprint": {
+    "server": "BaseHTTP/0.6 Python/3.14.2",
+    "tls": null
+  },
+  "discovery": {
+    "pages": [
+      {
+        "url": "http://127.0.0.1:33226",
+        "status_code": 200,
+        "body": "\n        <html>\n          <head><title>Index of /</title></head>\n          <body>\n            <a href='/admin'>Admin</a>\n            <script src='/app.js'></script>\n            <form action='/search' method='get'><input name='q' type='text' /></form>\n            <form action='/submit' method='post'><input name='name' type='text' /></form>\n          </body>\n        </html>\n        ",
+        "headers": {
+          "server": "BaseHTTP/0.6 Python/3.14.2",
+          "date": "Fri, 17 Apr 2026 20:19:17 GMT",
+          "content-type": "text/html",
+          "access-control-allow-origin": "*",
+          "set-cookie": "sessionid=abc123; Path=/"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:33226/admin",
+        "status_code": 200,
+        "body": "\n        <html>\n          <head><title>Index of /</title></head>\n          <body>\n            <a href='/admin'>Admin</a>\n            <script src='/app.js'></script>\n            <form action='/search' method='get'><input name='q' type='text' /></form>\n            <form action='/submit' method='post'><input name='name' type='text' /></form>\n          </body>\n        </html>\n        ",
+        "headers": {
+          "server": "BaseHTTP/0.6 Python/3.14.2",
+          "date": "Fri, 17 Apr 2026 20:19:17 GMT",
+          "content-type": "text/html",
+          "access-control-allow-origin": "*",
+          "set-cookie": "sessionid=abc123; Path=/"
+        }
+      }
+    ],
+    "scripts": [
+      "http://127.0.0.1:33226/app.js"
+    ],
+    "forms": [
+      {
+        "action": "http://127.0.0.1:33226/search",
+        "method": "GET",
+        "inputs": [
+          {
+            "name": "q",
+            "type": "text"
+          }
+        ],
+        "url": "http://127.0.0.1:33226"
+      },
+      {
+        "action": "http://127.0.0.1:33226/submit",
+        "method": "POST",
+        "inputs": [
+          {
+            "name": "name",
+            "type": "text"
+          }
+        ],
+        "url": "http://127.0.0.1:33226"
+      },
+      {
+        "action": "http://127.0.0.1:33226/search",
+        "method": "GET",
+        "inputs": [
+          {
+            "name": "q",
+            "type": "text"
+          }
+        ],
+        "url": "http://127.0.0.1:33226/admin"
+      },
+      {
+        "action": "http://127.0.0.1:33226/submit",
+        "method": "POST",
+        "inputs": [
+          {
+            "name": "name",
+            "type": "text"
+          }
+        ],
+        "url": "http://127.0.0.1:33226/admin"
+      }
+    ]
+  },
+  "headers": {
+    "server": "BaseHTTP/0.6 Python/3.14.2",
+    "date": "Fri, 17 Apr 2026 20:19:17 GMT",
+    "content-type": "text/html",
+    "access-control-allow-origin": "*",
+    "set-cookie": "sessionid=abc123; Path=/"
+  }
+}

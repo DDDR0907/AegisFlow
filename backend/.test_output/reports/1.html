@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>授权 Web 安全扫描报告</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 32px; color: #1f2937; }
+    h1, h2 { color: #0f172a; }
+    .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
+    .card { border: 1px solid #d1d5db; border-radius: 8px; padding: 12px; background: #f8fafc; }
+    .finding { border-top: 1px solid #cbd5e1; padding: 16px 0; }
+    .tag { display: inline-block; margin-right: 8px; margin-bottom: 8px; padding: 4px 8px; border-radius: 999px; background: #e2e8f0; }
+    pre { white-space: pre-wrap; background: #f8fafc; border-radius: 8px; padding: 12px; }
+  </style>
+</head>
+<body>
+  <h1>授权 Web 安全扫描报告</h1>
+  <p>目标: http://127.0.0.1:33470</p>
+  <p>扫描配置: Authenticated Deep</p>
+  <p>生成时间: 2026-04-17 20:23:57</p>
+
+  <h2>风险摘要</h2>
+  <div class="grid">
+    
+    <div class="card">
+      <strong>Critical</strong>
+      <div>0</div>
+    </div>
+    
+    <div class="card">
+      <strong>High</strong>
+      <div>0</div>
+    </div>
+    
+    <div class="card">
+      <strong>Medium</strong>
+      <div>8</div>
+    </div>
+    
+    <div class="card">
+      <strong>Low</strong>
+      <div>0</div>
+    </div>
+    
+    <div class="card">
+      <strong>Info</strong>
+      <div>2</div>
+    </div>
+    
+  </div>
+
+  <h2>漏洞详情</h2>
+  
+  <div class="finding">
+    <h3>[Medium] 缺少 Content-Security-Policy</h3>
+    <p><strong>Endpoint:</strong> http://127.0.0.1:33470</p>
+    <p><strong>Impact:</strong> 前端资源注入和脚本执行风险更高。</p>
+    <p><strong>修复建议:</strong> 设置默认拒绝策略，并按资源类型最小化允许源。</p>
+    <p><strong>复测建议:</strong> 部署 CSP 后确认页面功能正常且头部生效。</p>
+    <p><strong>False Positive:</strong> False</p>
+    <div>
+      
+      <span class="tag">OWASP Top 10 A05:2021</span>
+      
+      <span class="tag">CWE CWE-693</span>
+      
+    </div>
+    <pre>{
+  "headers": {
+    "access-control-allow-origin": "*",
+    "content-type": "text/html",
+    "date": "Fri, 17 Apr 2026 20:23:57 GMT",
+    "server": "BaseHTTP/0.6 Python/3.14.2",
+    "set-cookie": "[REDACTED]"
+  }
+}</pre>
+  </div>
+  
+  <div class="finding">
+    <h3>[Medium] CORS 允许任意来源</h3>
+    <p><strong>Endpoint:</strong> http://127.0.0.1:33470</p>
+    <p><strong>Impact:</strong> 第三方页面可能读取敏感接口响应。</p>
+    <p><strong>修复建议:</strong> 只允许受信任来源，并结合凭据策略最小化暴露面。</p>
+    <p><strong>复测建议:</strong> 用非授权源复测接口，确认跨域访问被拒绝。</p>
+    <p><strong>False Positive:</strong> False</p>
+    <div>
+      
+      <span class="tag">OWASP Top 10 A05:2021</span>
+      
+      <span class="tag">CWE CWE-942</span>
+      
+    </div>
+    <pre>{
+  "access_control_allow_origin": "*"
+}</pre>
+  </div>
+  
+  <div class="finding">
+    <h3>[Medium] Cookie 缺少 Secure 或 HttpOnly 属性</h3>
+    <p><strong>Endpoint:</strong> http://127.0.0.1:33470</p>
+    <p><strong>Impact:</strong> Cookie 更容易在中间人或前端脚本场景下泄露。</p>
+    <p><strong>修复建议:</strong> 为会话 Cookie 启用 Secure、HttpOnly，并按需补充 SameSite。</p>
+    <p><strong>复测建议:</strong> 重新登录并检查 Set-Cookie 是否带完整安全属性。</p>
+    <p><strong>False Positive:</strong> False</p>
+    <div>
+      
+      <span class="tag">OWASP Top 10 A07:2021</span>
+      
+      <span class="tag">CWE CWE-614</span>
+      
+    </div>
+    <pre>{
+  "set_cookie": "sessionid=abc123; Path=/"
+}</pre>
+  </div>
+  
+  <div class="finding">
+    <h3>[Medium] 疑似目录列表暴露</h3>
+    <p><strong>Endpoint:</strong> http://127.0.0.1:33470</p>
+    <p><strong>Impact:</strong> 攻击者可据此枚举文件和部署结构。</p>
+    <p><strong>修复建议:</strong> 关闭 Web 服务器目录列表，改为返回 403 或自定义错误页。</p>
+    <p><strong>复测建议:</strong> 访问该目录并确认不再返回索引列表。</p>
+    <p><strong>False Positive:</strong> False</p>
+    <div>
+      
+      <span class="tag">OWASP Top 10 A01:2021</span>
+      
+      <span class="tag">CWE CWE-548</span>
+      
+    </div>
+    <pre>{
+  "body_excerpt": "\n        \u003chtml\u003e\n          \u003chead\u003e\u003ctitle\u003eIndex of /\u003c/title\u003e\u003c/head\u003e\n          \u003cbody\u003e\n            \u003ca href=\"/admin\"\u003eAdmin\u003c/a\u003e\n            \u003cscript src=\"/app.js\"\u003e\u003c/script\u003e\n            \u003cform action=\"/search\" method=\"get\"\u003e\n              \u003cinput name=\"q\" type=\"text\" /\u003e\n            \u003c/form\u003e\n            \u003cform action=\"/submit\" method=\"post\"\u003e\n              \u003cinput name=\"name\" type=\"text\" /\u003e\n            \u003c/form\u003e\n          \u003c/body\u003e\n        \u003c/html\u003e\n        "
+}</pre>
+  </div>
+  
+  <div class="finding">
+    <h3>[Medium] 疑似目录列表暴露</h3>
+    <p><strong>Endpoint:</strong> http://127.0.0.1:33470/admin</p>
+    <p><strong>Impact:</strong> 攻击者可据此枚举文件和部署结构。</p>
+    <p><strong>修复建议:</strong> 关闭 Web 服务器目录列表，改为返回 403 或自定义错误页。</p>
+    <p><strong>复测建议:</strong> 访问该目录并确认不再返回索引列表。</p>
+    <p><strong>False Positive:</strong> False</p>
+    <div>
+      
+      <span class="tag">OWASP Top 10 A01:2021</span>
+      
+      <span class="tag">CWE CWE-548</span>
+      
+    </div>
+    <pre>{
+  "body_excerpt": "\n        \u003chtml\u003e\n          \u003chead\u003e\u003ctitle\u003eIndex of /\u003c/title\u003e\u003c/head\u003e\n          \u003cbody\u003e\n            \u003ca href=\"/admin\"\u003eAdmin\u003c/a\u003e\n            \u003cscript src=\"/app.js\"\u003e\u003c/script\u003e\n            \u003cform action=\"/search\" method=\"get\"\u003e\n              \u003cinput name=\"q\" type=\"text\" /\u003e\n            \u003c/form\u003e\n            \u003cform action=\"/submit\" method=\"post\"\u003e\n              \u003cinput name=\"name\" type=\"text\" /\u003e\n            \u003c/form\u003e\n          \u003c/body\u003e\n        \u003c/html\u003e\n        "
+}</pre>
+  </div>
+  
+  <div class="finding">
+    <h3>[Medium] 脚本资源中出现疑似敏感信息</h3>
+    <p><strong>Endpoint:</strong> http://127.0.0.1:33470/app.js</p>
+    <p><strong>Impact:</strong> 攻击者可直接在浏览器端复用这些信息。</p>
+    <p><strong>修复建议:</strong> 排查构建产物与环境变量注入流程，避免把内部密钥或敏感配置发布到静态资源。</p>
+    <p><strong>复测建议:</strong> 重新构建并验证静态资源不再包含敏感内容。</p>
+    <p><strong>False Positive:</strong> False</p>
+    <div>
+      
+      <span class="tag">OWASP Top 10 A02:2021</span>
+      
+      <span class="tag">CWE CWE-798</span>
+      
+    </div>
+    <pre>{
+  "script_excerpt": "const api_key=\u0027SECRET_TOKEN\u0027;"
+}</pre>
+  </div>
+  
+  <div class="finding">
+    <h3>[Medium] GET 表单参数被原样反射</h3>
+    <p><strong>Endpoint:</strong> http://127.0.0.1:33470/search?q=scanner-reflection-probe</p>
+    <p><strong>Impact:</strong> 若未来存在脚本上下文或属性上下文拼接，可能演化为 XSS。</p>
+    <p><strong>修复建议:</strong> 对用户输入进行上下文相关编码，并为反射点建立统一输出过滤。</p>
+    <p><strong>复测建议:</strong> 对反射点进行编码修复后重新提交同样参数。</p>
+    <p><strong>False Positive:</strong> False</p>
+    <div>
+      
+      <span class="tag">OWASP Top 10 A03:2021</span>
+      
+      <span class="tag">CWE CWE-79</span>
+      
+    </div>
+    <pre>{
+  "form": {
+    "action": "http://127.0.0.1:33470/search",
+    "inputs": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "method": "GET",
+    "url": "http://127.0.0.1:33470"
+  },
+  "response_excerpt": "\u003chtml\u003e\u003cbody\u003e/search?q=scanner-reflection-probe\u003c/body\u003e\u003c/html\u003e"
+}</pre>
+  </div>
+  
+  <div class="finding">
+    <h3>[Info] 检测到非安全方法表单，已按策略跳过主动提交</h3>
+    <p><strong>Endpoint:</strong> http://127.0.0.1:33470/submit</p>
+    <p><strong>Impact:</strong> 当前策略避免对业务数据造成改动，但也意味着该表单仅完成结构识别。</p>
+    <p><strong>修复建议:</strong> 仅在明确授权且路径加入 allowlist 时，对可重放写操作做额外验证。</p>
+    <p><strong>复测建议:</strong> 若需要验证，先在目标配置中最小化加入允许路径并在测试环境复测。</p>
+    <p><strong>False Positive:</strong> False</p>
+    <div>
+      
+      <span class="tag">OWASP Top 10 A07:2021</span>
+      
+      <span class="tag">CWE CWE-384</span>
+      
+    </div>
+    <pre>{
+  "allowed_write_paths": [],
+  "form": {
+    "action": "http://127.0.0.1:33470/submit",
+    "inputs": [
+      {
+        "name": "name",
+        "type": "text"
+      }
+    ],
+    "method": "POST",
+    "url": "http://127.0.0.1:33470"
+  }
+}</pre>
+  </div>
+  
+  <div class="finding">
+    <h3>[Medium] GET 表单参数被原样反射</h3>
+    <p><strong>Endpoint:</strong> http://127.0.0.1:33470/search?q=scanner-reflection-probe</p>
+    <p><strong>Impact:</strong> 若未来存在脚本上下文或属性上下文拼接，可能演化为 XSS。</p>
+    <p><strong>修复建议:</strong> 对用户输入进行上下文相关编码，并为反射点建立统一输出过滤。</p>
+    <p><strong>复测建议:</strong> 对反射点进行编码修复后重新提交同样参数。</p>
+    <p><strong>False Positive:</strong> False</p>
+    <div>
+      
+      <span class="tag">OWASP Top 10 A03:2021</span>
+      
+      <span class="tag">CWE CWE-79</span>
+      
+    </div>
+    <pre>{
+  "form": {
+    "action": "http://127.0.0.1:33470/search",
+    "inputs": [
+      {
+        "name": "q",
+        "type": "text"
+      }
+    ],
+    "method": "GET",
+    "url": "http://127.0.0.1:33470/admin"
+  },
+  "response_excerpt": "\u003chtml\u003e\u003cbody\u003e/search?q=scanner-reflection-probe\u003c/body\u003e\u003c/html\u003e"
+}</pre>
+  </div>
+  
+  <div class="finding">
+    <h3>[Info] 检测到非安全方法表单，已按策略跳过主动提交</h3>
+    <p><strong>Endpoint:</strong> http://127.0.0.1:33470/submit</p>
+    <p><strong>Impact:</strong> 当前策略避免对业务数据造成改动，但也意味着该表单仅完成结构识别。</p>
+    <p><strong>修复建议:</strong> 仅在明确授权且路径加入 allowlist 时，对可重放写操作做额外验证。</p>
+    <p><strong>复测建议:</strong> 若需要验证，先在目标配置中最小化加入允许路径并在测试环境复测。</p>
+    <p><strong>False Positive:</strong> False</p>
+    <div>
+      
+      <span class="tag">OWASP Top 10 A07:2021</span>
+      
+      <span class="tag">CWE CWE-384</span>
+      
+    </div>
+    <pre>{
+  "allowed_write_paths": [],
+  "form": {
+    "action": "http://127.0.0.1:33470/submit",
+    "inputs": [
+      {
+        "name": "name",
+        "type": "text"
+      }
+    ],
+    "method": "POST",
+    "url": "http://127.0.0.1:33470/admin"
+  }
+}</pre>
+  </div>
+  
+</body>
+</html>

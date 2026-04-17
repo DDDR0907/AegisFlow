@@ -1,0 +1,91 @@
+{
+  "target": "http://127.0.0.1:33470",
+  "fingerprint": {
+    "server": "BaseHTTP/0.6 Python/3.14.2",
+    "tls": null
+  },
+  "discovery": {
+    "pages": [
+      {
+        "url": "http://127.0.0.1:33470",
+        "status_code": 200,
+        "body": "\n        <html>\n          <head><title>Index of /</title></head>\n          <body>\n            <a href=\"/admin\">Admin</a>\n            <script src=\"/app.js\"></script>\n            <form action=\"/search\" method=\"get\">\n              <input name=\"q\" type=\"text\" />\n            </form>\n            <form action=\"/submit\" method=\"post\">\n              <input name=\"name\" type=\"text\" />\n            </form>\n          </body>\n        </html>\n        ",
+        "headers": {
+          "server": "BaseHTTP/0.6 Python/3.14.2",
+          "date": "Fri, 17 Apr 2026 20:23:57 GMT",
+          "content-type": "text/html",
+          "access-control-allow-origin": "*",
+          "set-cookie": "sessionid=abc123; Path=/"
+        }
+      },
+      {
+        "url": "http://127.0.0.1:33470/admin",
+        "status_code": 200,
+        "body": "\n        <html>\n          <head><title>Index of /</title></head>\n          <body>\n            <a href=\"/admin\">Admin</a>\n            <script src=\"/app.js\"></script>\n            <form action=\"/search\" method=\"get\">\n              <input name=\"q\" type=\"text\" />\n            </form>\n            <form action=\"/submit\" method=\"post\">\n              <input name=\"name\" type=\"text\" />\n            </form>\n          </body>\n        </html>\n        ",
+        "headers": {
+          "server": "BaseHTTP/0.6 Python/3.14.2",
+          "date": "Fri, 17 Apr 2026 20:23:57 GMT",
+          "content-type": "text/html",
+          "access-control-allow-origin": "*",
+          "set-cookie": "sessionid=abc123; Path=/"
+        }
+      }
+    ],
+    "scripts": [
+      "http://127.0.0.1:33470/app.js"
+    ],
+    "forms": [
+      {
+        "action": "http://127.0.0.1:33470/search",
+        "method": "GET",
+        "inputs": [
+          {
+            "name": "q",
+            "type": "text"
+          }
+        ],
+        "url": "http://127.0.0.1:33470"
+      },
+      {
+        "action": "http://127.0.0.1:33470/submit",
+        "method": "POST",
+        "inputs": [
+          {
+            "name": "name",
+            "type": "text"
+          }
+        ],
+        "url": "http://127.0.0.1:33470"
+      },
+      {
+        "action": "http://127.0.0.1:33470/search",
+        "method": "GET",
+        "inputs": [
+          {
+            "name": "q",
+            "type": "text"
+          }
+        ],
+        "url": "http://127.0.0.1:33470/admin"
+      },
+      {
+        "action": "http://127.0.0.1:33470/submit",
+        "method": "POST",
+        "inputs": [
+          {
+            "name": "name",
+            "type": "text"
+          }
+        ],
+        "url": "http://127.0.0.1:33470/admin"
+      }
+    ]
+  },
+  "headers": {
+    "server": "BaseHTTP/0.6 Python/3.14.2",
+    "date": "Fri, 17 Apr 2026 20:23:57 GMT",
+    "content-type": "text/html",
+    "access-control-allow-origin": "*",
+    "set-cookie": "sessionid=abc123; Path=/"
+  }
+}

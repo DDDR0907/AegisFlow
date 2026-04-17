@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>{{ strings.title }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 32px; color: #1f2937; }
+    h1, h2 { color: #0f172a; }
+    .grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 24px; }
+    .card { border: 1px solid #d1d5db; border-radius: 8px; padding: 12px; background: #f8fafc; }
+    .finding { border-top: 1px solid #cbd5e1; padding: 16px 0; }
+    .tag { display: inline-block; margin-right: 8px; margin-bottom: 8px; padding: 4px 8px; border-radius: 999px; background: #e2e8f0; }
+    pre { white-space: pre-wrap; background: #f8fafc; border-radius: 8px; padding: 12px; }
+  </style>
+</head>
+<body>
+  <h1>{{ strings.title }}</h1>
+  <p>{{ strings.target }}: {{ target.base_url }}</p>
+  <p>{{ strings.scan_profile }}: {{ scan.profile }}</p>
+  <p>{{ strings.generated_at }}: {{ scan.finished_at or scan.created_at }}</p>
+
+  <h2>{{ strings.summary }}</h2>
+  <div class="grid">
+    {% for level in ["Critical", "High", "Medium", "Low", "Info"] %}
+    <div class="card">
+      <strong>{{ level }}</strong>
+      <div>{{ counts.get(level, 0) }}</div>
+    </div>
+    {% endfor %}
+  </div>
+
+  <h2>{{ strings.findings }}</h2>
+  {% for finding in findings %}
+  <div class="finding">
+    <h3>[{{ finding.severity }}] {{ finding.title }}</h3>
+    <p><strong>Endpoint:</strong> {{ finding.endpoint }}</p>
+    <p><strong>Impact:</strong> {{ finding.impact }}</p>
+    <p><strong>{{ strings.remediation }}:</strong> {{ finding.remediation }}</p>
+    <p><strong>{{ strings.retest }}:</strong> {{ finding.retest }}</p>
+    <p><strong>False Positive:</strong> {{ finding.false_positive }}</p>
+    <div>
+      {% for tag in finding.tags %}
+      <span class="tag">{{ tag.framework }} {{ tag.id }}</span>
+      {% endfor %}
+    </div>
+    <pre>{{ finding.evidence | tojson(indent=2) }}</pre>
+  </div>
+  {% endfor %}
+</body>
+</html>
