@@ -1,0 +1,23 @@
+INFO:     127.0.0.1:34076 - "GET /api/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34673 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34674 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34673 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34674 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34705 - "GET /api/targets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34706 - "GET /api/targets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34709 - "GET /api/targets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34710 - "GET /api/targets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34713 - "GET /api/targets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34714 - "GET /api/targets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34716 - "GET /api/scans/1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34718 - "GET /api/scans/1/findings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34722 - "GET /api/scans/1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34723 - "GET /api/scans/1/findings HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34727 - "GET /api/targets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34729 - "GET /api/targets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34735 - "GET /api/targets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34736 - "GET /api/targets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34739 - "GET /api/targets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34741 - "GET /api/targets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34745 - "GET /api/findings/1 HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:34746 - "GET /api/findings/1 HTTP/1.1" 404 Not Found
